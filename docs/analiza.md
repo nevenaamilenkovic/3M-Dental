@@ -44,12 +44,13 @@
   1. Korisnik otvara ekran „Pacijenti".
   2. Sistem prikazuje tabelu sa svim pacijentima.
   3. Korisnik bira akciju: dodavanje, izmena ili brisanje.
-  4. Kod dodavanja ili izmene korisnik unosi ime, prezime i datum rodjenja i klikne „Sacuvaj".
+  4. Kod dodavanja ili izmene korisnik unosi ime, prezime i datum rodjenja i, opciono, kontakt telefon i klikne „Sacuvaj".
   5. Sistem proverava podatke i snima izmene u bazu.
   6. Kod brisanja sistem trazi potvrdu, pa brise pacijenta zajedno sa njegovim terminima, intervencijama i odontogramom.
 - **Alternativni tokovi:**
   - Ako obavezno polje nije popunjeno, sistem prikazuje poruku „Ime i prezime su obavezni" i ne snima podatke.
   - Ako je datum rodjenja u buducnosti, sistem prikazuje poruku „Datum rodjenja ne moze biti u buducnosti".
+  - Ako je telefon unet u neispravnom formatu, sistem prikazuje poruku „Broj telefona nije ispravan".
   - Ako korisnik odustane od brisanja, nista se ne menja.
 - **Postuslov:** podaci o pacijentu su dodati, izmenjeni ili obrisani u bazi.
 
