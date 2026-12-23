@@ -15,11 +15,11 @@ class Pacijent {
   +Ime : string
   +Prezime : string
   +DatumRodjenja : DateTime
+  +Telefon : string [0..1]
   +Termini : List<Termin>
   +Intervencije : List<Intervencija>
   +ZubStatusi : List<ZubStatus>
 }
-
 class Termin {
   +PacijentId : int
   +Pocetak : DateTime
