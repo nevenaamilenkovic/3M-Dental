@@ -1,0 +1,112 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class EntitetBase {
+  +Id : int
+}
+
+class Korisnik {
+  +KorisnickoIme : string
+  +HesLozinke : string
+  +Uloga : Uloga
+}
+
+class Pacijent {
+  +Ime : string
+  +Prezime : string
+  +DatumRodjenja : DateTime
+  +Termini : List<Termin>
+  +Intervencije : List<Intervencija>
+  +ZubStatusi : List<ZubStatus>
+}
+
+class Termin {
+  +PacijentId : int
+  +Pocetak : DateTime
+  +TrajanjeMin : int
+  +Napomena : string
+  +Kraj() : DateTime
+}
+
+class Intervencija {
+  +PacijentId : int
+  +Datum : DateTime
+  +BrojZuba : int
+  +Opis : string
+  +StatusPosle : StatusZuba
+}
+
+class ZubStatus {
+  +PacijentId : int
+  +BrojZuba : int
+  +Status : StatusZuba
+}
+
+enum Uloga {
+  Administrator
+  Stomatolog
+}
+
+enum StatusZuba {
+  Zdrav
+  Karijes
+  Plomba
+  Krunica
+  Izvađen
+}
+
+class DentalContext {
+  +Pacijenti : DbSet<Pacijent>
+  +Termini : DbSet<Termin>
+  +Intervencije : DbSet<Intervencija>
+  +ZubStatusi : DbSet<ZubStatus>
+  +Korisnici : DbSet<Korisnik>
+}
+
+interface IPacijentService {
+  +GetAll() : List<Pacijent>
+  +Add(p : Pacijent) : void
+  +Update(p : Pacijent) : void
+  +Delete(id : int) : void
+}
+
+interface ITerminService {
+  +GetZaPacijenta(id : int) : List<Termin>
+  +Zakazi(t : Termin) : void
+  +Otkazi(id : int) : void
+}
+
+interface IExportService {
+  +Export(p : List<Pacijent>, putanja : string) : void
+  +Import(putanja : string) : List<Pacijent>
+}
+
+class PacijentService
+class TerminService
+class JsonExportService
+class XmlExportService
+
+EntitetBase <|-- Korisnik
+EntitetBase <|-- Pacijent
+EntitetBase <|-- Termin
+EntitetBase <|-- Intervencija
+EntitetBase <|-- ZubStatus
+
+Pacijent "1" *-- "0..*" Termin
+Pacijent "1" *-- "0..*" Intervencija
+Pacijent "1" *-- "0..32" ZubStatus
+
+DentalContext o-- "0..*" Pacijent
+DentalContext o-- "0..*" Korisnik
+
+IPacijentService <|.. PacijentService
+ITerminService <|.. TerminService
+IExportService <|.. JsonExportService
+IExportService <|.. XmlExportService
+
+PacijentService ..> DentalContext
+TerminService ..> DentalContext
+Korisnik ..> Uloga
+ZubStatus ..> StatusZuba
+Intervencija ..> StatusZuba
+@enduml
