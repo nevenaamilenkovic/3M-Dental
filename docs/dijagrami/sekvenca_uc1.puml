@@ -1,0 +1,27 @@
+@startuml
+actor Korisnik
+participant "LoginView" as V
+participant "LoginViewModel" as VM
+participant "KorisnikService" as S
+participant "DentalContext" as DB
+participant "SesijaKorisnika" as SES
+participant "MainViewModel" as M
+
+Korisnik -> V : unosi ime i lozinku, klik „Prijavi se"
+V -> VM : PrijaviCommand.Execute(lozinka)
+VM -> S : Prijavi(ime, lozinka)
+S -> DB : pronađi korisnika po imenu
+DB --> S : korisnik ili null
+S -> S : LozinkaHelper.Proveri(lozinka, hes)
+
+alt korisnik postoji i lozinka je tačna
+  S --> VM : korisnik
+  VM -> SES : Prijavi(korisnik)
+  VM -> M : otvori glavni prozor
+  M -> SES : JeAdmin?
+  M -> M : prikaži komande prema ulozi
+else pogrešni podaci
+  S --> VM : null
+  VM --> V : Poruka = "Netačno korisničko ime ili lozinka"
+end
+@enduml
