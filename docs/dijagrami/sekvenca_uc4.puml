@@ -1,0 +1,28 @@
+@startuml
+actor Stomatolog
+participant "TerminiView" as V
+participant "TerminiViewModel" as VM
+participant "TerminService" as S
+participant "DentalContext" as DB
+participant "DialogService" as D
+
+Stomatolog -> V : unosi podatke i klikne „Sačuvaj"
+V -> VM : SnimiCommand.Execute()
+VM -> S : Zakazi(termin)
+S -> S : validacija (trajanje >= 5 min)
+S -> DB : postoji li preklapanje?
+DB --> S : rezultat
+
+alt termin je slobodan
+  S -> DB : Termini.Add(termin)
+  S -> DB : SaveChanges()
+  S --> VM : uspeh
+  VM -> VM : osveži listu termina
+  VM -> D : Informacija("Termin je zakazan")
+else preklapanje
+  S --> VM : PoslovnaGreskaException
+  VM -> D : Greska("U tom terminu je već zakazan drugi pacijent")
+end
+
+D --> Stomatolog : prikaz poruke
+@enduml
