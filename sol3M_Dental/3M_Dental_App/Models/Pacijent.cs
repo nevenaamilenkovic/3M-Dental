@@ -24,6 +24,7 @@ namespace _3M_Dental_App.Models
 
         public string PunoIme => $"{Ime} {Prezime}";
 
-
+        [Phone, MaxLength(30)]
+        public string? Telefon { get; set; }
     }
 }
