@@ -1,0 +1,24 @@
+@startuml
+set separator none
+package "DentalApp" {
+  package Views
+  package ViewModels
+  package Services
+  package Data
+  package Models
+  package Patterns
+  package Helpers
+}
+package DentalApp.Tests
+
+Views ..> ViewModels
+Views ..> Helpers
+ViewModels ..> Services
+ViewModels ..> Models
+ViewModels ..> Patterns
+Services ..> Data
+Services ..> Models
+Data ..> Models
+DentalApp.Tests ..> ViewModels
+DentalApp.Tests ..> Services
+@enduml
