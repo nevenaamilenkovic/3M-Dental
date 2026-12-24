@@ -10,7 +10,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Helpers\" />
     <Folder Include="Patterns\" />
     <Folder Include="Views\" />
     <Folder Include="ViewModels\" />
